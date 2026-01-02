@@ -3,16 +3,10 @@
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Menu, X } from 'lucide-react';
-import Image from 'next/image';
 import { useState } from 'react';
 import { useSmartNavigation } from '@/hooks/useSmartNavigation';
 
 const DEFAULT_NAVIGATION = {
-  logoUrl:
-    'https://pub-60de11c8c43b49ea9bd786eb6273aa91.r2.dev/65f27ff4877288f09408b4aa239defb8.svg',
-  logoAlt: 'Company Logo',
-  logoWidth: 120,
-  logoHeight: 48,
   navItems: [{ label: 'Home', href: '#hero' }],
   ctaText: 'Get Started',
   ctaHref: '#hero',
@@ -40,21 +34,8 @@ export default function Navigation(props: NavigationProps) {
     <section id="navigation" className="bg-background text-foreground border-b border-border">
       <nav className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 md:h-20">
-          {/* Logo */}
-          <div className="flex-shrink-0">
-            <Image
-              src={config.logoUrl}
-              alt={config.logoAlt}
-              width={config.logoWidth}
-              height={config.logoHeight}
-              className="h-8 md:h-10 lg:h-12 w-auto object-contain"
-              data-editable-src="logoUrl"
-              priority
-            />
-          </div>
-
           {/* Desktop Navigation */}
-          <div className="hidden md:flex md:items-center md:space-x-8">
+          <div className="hidden md:flex md:items-center md:space-x-8 flex-1">
             <div className="flex items-center space-x-6">
               {config.navItems.map((item, idx) => (
                 <Button
@@ -71,19 +52,21 @@ export default function Navigation(props: NavigationProps) {
             </div>
 
             {config.showCta && (
-              <Button
-                onClick={handleCtaClick}
-                className="bg-primary text-primary-foreground hover:bg-primary/90 transition-colors duration-200"
-                data-editable-href="ctaHref"
-                data-href={config.ctaHref}
-              >
-                <span data-editable="ctaText">{config.ctaText}</span>
-              </Button>
+              <div className="ml-auto">
+                <Button
+                  onClick={handleCtaClick}
+                  className="bg-primary text-primary-foreground hover:bg-primary/90 transition-colors duration-200"
+                  data-editable-href="ctaHref"
+                  data-href={config.ctaHref}
+                >
+                  <span data-editable="ctaText">{config.ctaText}</span>
+                </Button>
+              </div>
             )}
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="md:hidden">
+          <div className="md:hidden ml-auto">
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
               <SheetTrigger asChild>
                 <Button
@@ -97,16 +80,8 @@ export default function Navigation(props: NavigationProps) {
               </SheetTrigger>
               <SheetContent side="right" className="bg-background text-foreground w-80">
                 <div className="flex flex-col space-y-6 mt-8">
-                  {/* Mobile Logo */}
-                  <div className="flex items-center justify-between">
-                    <Image
-                      src={config.logoUrl}
-                      alt={config.logoAlt}
-                      width={config.logoWidth}
-                      height={config.logoHeight}
-                      className="h-8 w-auto object-contain"
-                      data-editable-src="logoUrl"
-                    />
+                  {/* Close Button */}
+                  <div className="flex items-center justify-end">
                     <Button
                       variant="ghost"
                       size="icon"
